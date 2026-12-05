@@ -137,23 +137,31 @@ Inner Journey Google account needs another way to record completion.
 
 ## Completion certificates
 
-`cyber/certificate/Certificate.gs` is an Apps Script that runs inside the completion
-form's **responses sheet**. Each time someone submits the form, it builds a PDF
+Both courses email a PDF certificate when someone submits their completion form.
+Each course has its own copy of the script, `cyber/certificate/Certificate.gs`
+and `billing/certificate/Certificate.gs`. They're the same code; only the
+settings block at the top differs (course name, topics, score columns, ID
+prefix and email wording). If you change the code, change both.
+
+The script is an Apps Script that runs inside the completion form's
+**responses sheet**. Each time someone submits the form, it builds a PDF
 certificate from their response (verified email, name, role, timestamp and
 module scores) and emails it to them. It never runs on the website.
 
 Because certificates are made from the sheet, the form stays the official
 record, and any certificate can be reissued at any time from its row. Each one
-carries an ID built from the submission timestamp, such as `IJC-20261118-140322`,
-so an auditor's copy can be matched to its row.
+carries an ID built from the submission timestamp, such as `IJC-20261118-140322`
+(cybersecurity) or `IJC-BC-20261205-140322` (billing compliance), so an
+auditor's copy can be matched to its row.
 
-### Setting it up (once)
+### Setting it up (once for each course)
 
-1. Open the responses sheet, signed in with the **Inner Journey account that
+1. Open that course's responses sheet, signed in with the **Inner Journey account that
    should send the emails**. Certificates come from whoever does this setup.
 2. **Extensions > Apps Script.**
-3. Delete what's in `Code.gs` and paste in the whole of
-   [`Certificate.gs`](https://raw.githubusercontent.com/Inner-Journey-Consulting/website/main/training/cyber/certificate/Certificate.gs).
+3. Delete what's in `Code.gs` and paste in the whole of that course's script:
+   [cybersecurity](https://raw.githubusercontent.com/Inner-Journey-Consulting/website/main/training/cyber/certificate/Certificate.gs)
+   or [billing compliance](https://raw.githubusercontent.com/Inner-Journey-Consulting/website/main/training/billing/certificate/Certificate.gs).
    Press **Save**.
 4. In the function menu at the top, choose **setUp**, then **Run**.
 5. Google asks for permission. Because this is your own script rather than a
@@ -165,7 +173,9 @@ so an auditor's copy can be matched to its row.
 
 It finds columns by their headers, so renaming a question is fine as long as the
 score headers keep the module word and "before" or "after", for example
-"Phishing: before (%)".
+"Phishing: before (%)" or "County program: after (%)". If a deleted question
+leaves an empty column with the same name behind, the script uses the column
+that has a score in it.
 
 ### Afterwards
 
@@ -194,7 +204,9 @@ form is still the county's record. The last page has two steps:
 2. Watch for the county's Acknowledgment form, which Carl emails to each
    person to sign and return to him. He sends them on to the county.
 
-There are no emailed certificates; the county's signed form serves that purpose.
+Submitting the completion form also emails a certificate, as in the
+cybersecurity course (see "Completion certificates" above). The email reminds
+people to sign and return the county's form.
 
 Changes from the county's slides:
 

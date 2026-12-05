@@ -4,6 +4,9 @@
  * Certificate.gs — completion certificates for the Cybersecurity Awareness
  * Training.
  *
+ * The billing course has its own copy (../../billing/certificate/); only the
+ * settings below differ.
+ *
  * Runs inside the completion form's RESPONSES SHEET (Extensions > Apps Script).
  * Each time someone submits the completion form, it builds a PDF certificate
  * from that response — the verified email, name, timestamp and module scores —
@@ -28,6 +31,12 @@ var CERT = {
     "Safe handling of client information",
     "Reporting incidents immediately"
   ],
+  // Start of each certificate's ID; the rest is the submission timestamp.
+  idPrefix: "IJC-",
+  // Small print at the bottom of the certificate.
+  footerNote: "Internal workforce training; not accredited for continuing-education credit.",
+  // The email's message after "Your certificate is attached."
+  emailNote: "Your completion is already recorded, so there's nothing else you need to do.",
   // Optional: where replies to the certificate email should go.
   replyTo: "",
   // Header of the column this script adds to record when it sent a certificate.
@@ -144,14 +153,18 @@ function findOrAddColumn_(sheet, headers, title) {
 function findColumns_(headers) {
   var h = headers.map(function (x) { return String(x).toLowerCase(); });
   function first(test) { for (var i = 0; i < h.length; i++) if (test(h[i])) return i; return -1; }
+  function all(test) { var out = []; for (var i = 0; i < h.length; i++) if (test(h[i])) out.push(i); return out; }
   return {
     timestamp: first(function (x) { return x === "timestamp"; }),
     email: first(function (x) { return x.indexOf("email") !== -1; }),
     name: first(function (x) { return x.indexOf("name") !== -1 && x.indexOf("email") === -1; }),
     role: first(function (x) { return x.indexOf("role") !== -1; }),
     modules: CERT.modules.map(function (m) {
+      // Every matching column, not just the first: a deleted form question
+      // leaves its (empty) column behind in the sheet, so the score is taken
+      // from whichever matching column has a value in the row.
       function score(kind) {
-        return first(function (x) {
+        return all(function (x) {
           return x.indexOf(kind) !== -1 && m.match.some(function (w) { return x.indexOf(w) !== -1; });
         });
       }
@@ -164,6 +177,13 @@ function findColumns_(headers) {
 function certificateData_(headers, values, formatDate) {
   var c = findColumns_(headers);
   function val(i) { return i < 0 ? "" : values[i]; }
+  function firstFilled(cols) {
+    for (var i = 0; i < cols.length; i++) {
+      var v = values[cols[i]];
+      if (v !== "" && v !== null && v !== undefined) return v;
+    }
+    return "";
+  }
   function pct(v) {
     if (v === "" || v === null || v === undefined) return "";
     var n = Number(v);
@@ -181,9 +201,9 @@ function certificateData_(headers, values, formatDate) {
     date: formatDate(when, "MMMM d, yyyy"),
     dateIso: formatDate(when, "yyyy-MM-dd"),
     // Stable, and traceable to the response by its timestamp.
-    id: "IJC-" + formatDate(when, "yyyyMMdd-HHmmss"),
+    id: CERT.idPrefix + formatDate(when, "yyyyMMdd-HHmmss"),
     scores: c.modules.map(function (m) {
-      return { label: m.label, before: pct(val(m.before)), after: pct(val(m.after)) };
+      return { label: m.label, before: pct(firstFilled(m.before)), after: pct(firstFilled(m.after)) };
     }).filter(function (s) { return s.before || s.after; })
   };
 }
@@ -226,7 +246,7 @@ function certificateHtml_(d) {
       scores +
       "<div style='font-size:10px;color:" + muted + ";margin-top:26px;line-height:1.5'>" +
         "Certificate " + esc_(d.id) + ". Issued automatically from " + esc_(CERT.org) + "'s verified completion record.<br>" +
-        "Internal workforce training; not accredited for continuing-education credit." +
+        esc_(CERT.footerNote) +
       "</div>" +
     "</div></div></body></html>";
 }
@@ -235,7 +255,7 @@ function emailHtml_(d, isCopy) {
   var intro = isCopy
     ? "<p>Here is a copy of the certificate issued to " + esc_(d.name) + " (" + esc_(d.email) + ").</p>"
     : "<p>Hi " + esc_(d.name.split(" ")[0]) + ",</p><p>Thank you for completing " + esc_(CERT.course) +
-      ". Your certificate is attached. Your completion is already recorded, so there's nothing else you need to do.</p>";
+      ". Your certificate is attached. " + esc_(CERT.emailNote) + "</p>";
   return "<div style='font-family:Arial,sans-serif;font-size:14px;color:#241f18'>" + intro +
          "<p style='color:#6f6555;font-size:12px'>Certificate " + esc_(d.id) + "</p></div>";
 }
