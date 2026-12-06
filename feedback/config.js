@@ -8,11 +8,11 @@
 window.FEEDBACK = {
   // The survey's link (the form's "Send > link" address, ending in /viewform).
   // Blank until the form exists; the pages say the survey isn't ready yet.
-  formUrl: "",
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdzyiD-GbxdfB1k_Dz8QbXD46eFOzY_I9MtJW0QbvB_D0jgFw/viewform",
 
   // The form's field for the staff member's name, as "entry.NNNN". The setup
   // script prints it. Each staff member's QR code fills it in.
-  staffEntry: "",
+  staffEntry: "entry.1367758847",
 
   // Who gets a QR code: anyone on the website's team list with one of these
   // roles (the role names from js/staff.js). Interns and program support
