@@ -74,6 +74,11 @@ Everyone on the team page whose roles include one of `rolesWithCodes` in
 Engagement/Psycho-Education. Interns and program support staff don't. New staff
 get a code automatically once they're added to the team page.
 
+There's also a **test code** at the end of the page (`?s=test`). It fills in
+"TEST (not a real response)", so test answers are easy to find and delete in
+the responses sheet. More extra codes can be added under `extraCodes` in
+`config.js`.
+
 A code is made from the person's name as it appears on the team page. If a
 name changes, so does their code, and old printouts stop filling in the name
 (the survey still opens, without it).

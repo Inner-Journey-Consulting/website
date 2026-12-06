@@ -40,7 +40,7 @@
       const code = new URLSearchParams(location.search).get("s");
       if (code) {
         try {
-          const person = (await F.loadStaff()).find(p => F.slug(p.name) === code);
+          const person = (await F.loadStaff()).find(p => F.codeFor(p) === code);
           if (person) name = person.name;
         } catch (e) { /* no name: the survey still works without it */ }
       }

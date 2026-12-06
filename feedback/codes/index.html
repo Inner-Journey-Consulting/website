@@ -20,6 +20,7 @@
     .code-card .url{font-size:.72rem;word-break:break-all;opacity:.75;}
     .code-card .actions{margin-top:10px;font-size:.85rem;}
     .single .code-card{max-width:420px;margin:24px auto 0;padding:28px;}
+    .code-card.extra{border-style:dashed;background:#fbf7ee;}
     .single .code-card svg{max-width:300px;}
     .staff-note{max-width:62ch;}
     @media print{
@@ -71,17 +72,16 @@
 
       const only = new URLSearchParams(location.search).get("s");
       if (only) {
-        staff = staff.filter(p => F.slug(p.name) === only);
+        staff = staff.filter(p => F.codeFor(p) === only);
         document.body.classList.add("single");
       }
-      staff.sort((a, b) => a.name.localeCompare(b.name));
 
       box.innerHTML = staff.map(p => {
-        const code = F.slug(p.name);
+        const code = F.codeFor(p);
         const url = `${F.siteUrl}/feedback/?s=${code}`;
         const qr = qrcode(0, "M");   // size picked automatically; medium error correction
         qr.addData(url); qr.make();
-        return `<div class="code-card">
+        return `<div class="code-card${p.extra ? " extra" : ""}">
           <h2>${esc(p.name)}</h2>
           <div class="role">${esc(p.role || "")}</div>
           ${qr.createSvgTag({ cellSize: 6, margin: 24, scalable: true,   // margin: the 4-module quiet zone scanners need
@@ -96,7 +96,7 @@
 
       status.textContent = only && !staff.length
         ? "No QR code for that name. It may have changed on the team page."
-        : `${staff.length} staff member${staff.length === 1 ? "" : "s"}.` +
+        : `${staff.filter(p => !p.extra).length} staff members, plus a test code at the end.` +
           (F.formUrl ? "" : " (The survey isn't open yet, so the codes don't lead anywhere until it is.)");
     })();
   </script>
