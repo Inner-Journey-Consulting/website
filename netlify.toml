@@ -37,6 +37,13 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# The client survey link and the staff QR code page are handed out directly,
+# not linked from the site, so keep them out of search results too.
+[[headers]]
+  for = "/feedback/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Sensible baseline security headers for the public site.
 [[headers]]
   for = "/*"

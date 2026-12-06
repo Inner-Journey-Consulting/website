@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Client Survey QR Codes — Inner Journey Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+  <style>
+    .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:24px;}
+    .code-card{border:1px solid rgba(36,31,24,.15);border-radius:14px;padding:18px;text-align:center;background:#fff;break-inside:avoid;}
+    .code-card h2{font-size:1.15rem;margin:0 0 2px;}
+    .code-card .role{font-size:.85rem;opacity:.75;margin-bottom:10px;}
+    .code-card svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto;}
+    .code-card .ask{font-weight:600;margin:10px 0 2px;}
+    .code-card .url{font-size:.72rem;word-break:break-all;opacity:.75;}
+    .code-card .actions{margin-top:10px;font-size:.85rem;}
+    .single .code-card{max-width:420px;margin:24px auto 0;padding:28px;}
+    .code-card.extra{border-style:dashed;background:#fbf7ee;}
+    .single .code-card svg{max-width:300px;}
+    .staff-note{max-width:62ch;}
+    @media print{
+      .no-print{display:none !important;}
+      .page-head{padding-top:0 !important;}
+      .code-card{border-color:#999;}
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Staff-only page (not linked from the site): one QR code per staff member,
+    built from content/staff.json, so new staff get a code automatically.
+    ?s=<staff code> shows just that person's card, for printing.
+  -->
+  <main>
+    <section class="container page-head">
+      <div class="no-print">
+        <div class="eyebrow mb-2">For Inner Journey staff</div>
+        <h1 style="font-size:clamp(2rem,5vw,2.6rem)">Client survey QR codes</h1>
+        <div class="staff-note">
+          <p class="lead-copy mt-3">Each code opens the client survey with your name filled in.</p>
+          <ul>
+            <li>Offer it to <strong>adult clients</strong> during the annual survey, each December.</li>
+            <li>Let them fill it in <strong>privately</strong>, on their own phone and in their own time, not
+                while you watch. People are more honest that way.</li>
+            <li>Answers go to the Clinical Director, not to you. You'll get summaries.</li>
+          </ul>
+        </div>
+        <p id="status" class="mt-3">Loading&hellip;</p>
+      </div>
+      <div id="codes" class="codes"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="/feedback/config.js"></script>
+  <script>
+    (async function () {
+      const F = window.FEEDBACK;
+      const status = document.getElementById("status");
+      const box = document.getElementById("codes");
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      let staff;
+      try { staff = await F.loadStaff(); }
+      catch (e) { status.textContent = "Couldn't load the staff list. Try reloading the page."; return; }
+
+      const only = new URLSearchParams(location.search).get("s");
+      if (only) {
+        staff = staff.filter(p => F.codeFor(p) === only);
+        document.body.classList.add("single");
+      }
+
+      box.innerHTML = staff.map(p => {
+        const code = F.codeFor(p);
+        const url = `${F.siteUrl}/feedback/?s=${code}`;
+        const qr = qrcode(0, "M");   // size picked automatically; medium error correction
+        qr.addData(url); qr.make();
+        return `<div class="code-card${p.extra ? " extra" : ""}">
+          <h2>${esc(p.name)}</h2>
+          <div class="role">${esc(p.role || "")}</div>
+          ${qr.createSvgTag({ cellSize: 6, margin: 24, scalable: true,   // margin: the 4-module quiet zone scanners need
+              title: `QR code: client survey link for ${p.name}` })}
+          <p class="ask">Tell us how we're doing</p>
+          <div class="url">${esc(url)}</div>
+          <div class="actions no-print">${only
+            ? `<a href="#" onclick="window.print();return false;">Print</a> &middot; <a href="./">All codes</a>`
+            : `<a href="?s=${esc(code)}">Just this one, to print</a>`}</div>
+        </div>`;
+      }).join("");
+
+      status.textContent = only && !staff.length
+        ? "No QR code for that name. It may have changed on the team page."
+        : `${staff.filter(p => !p.extra).length} staff members, plus a test code at the end.` +
+          (F.formUrl ? "" : " (The survey isn't open yet, so the codes don't lead anywhere until it is.)");
+    })();
+  </script>
+</body>
+</html>
