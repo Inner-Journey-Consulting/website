@@ -46,6 +46,21 @@
       "order": 2
     },
     {
+      "name": "Hadassa Abramov",
+      "credentials": "Psychiatric Mental Nurse Practitioner (PMHNP)",
+      "role": "Psychiatric Nurse Practicioner (Psych NP)",
+      "roles": [
+        "Program Support"
+      ],
+      "trainings": [],
+      "availability": "",
+      "counties": [],
+      "bio": "Hadassa Abramov, PMHNP-BC, is a board-certified Psychiatric Mental Health Nurse Practitioner who has been working in the mental health field for 6 years. She has experience working with children, adolescents, adults, and older adults across inpatient, residential, and outpatient settings.\n\nHadassa has experience treating a variety of mental health conditions, including anxiety, depression, OCD, ADHD, bipolar disorder, and schizophrenia. She takes a compassionate, collaborative, and holistic approach to mental health care, recognizing that every individual’s experiences and needs are unique.\n\nShe is passionate about creating a safe, welcoming, and non-judgmental environment where patients feel heard, understood, and supported. Her approach combines evidence-based medication management, patient education, and therapeutic interventions to help individuals achieve their personal mental health goals and improve their quality of life.\n\nOutside of work, Hadassa enjoys traveling, hiking, scrapbooking, and spending time with her family and dog.",
+      "photo": "/assets/team/Hadassa Abramov-Headshot.jpg",
+      "photoFocus": "50% 30%",
+      "order": 99
+    },
+    {
       "name": "Mohamud Ahmed",
       "credentials": "Rehab",
       "role": "Youth/Peer Support Specialist",
@@ -360,6 +375,23 @@
       "photo": "/assets/team/1000058249.jpg",
       "photoFocus": "42% 27%",
       "order": 19
+    },
+    {
+      "name": "Lindsey Kraft",
+      "credentials": "MSW, APSW",
+      "role": "Psychotherapist",
+      "roles": [
+        "Psychotherapist"
+      ],
+      "trainings": [],
+      "availability": "",
+      "counties": [
+        "Brown"
+      ],
+      "bio": "Lindsey Kraft graduated from the University of Wisconsin-Green Bay with her Bachelors of Science, majoring in Psychology and Human Development. She then completed her Masters of Social Work at the University of Wisconsin-Oshkosh. Lindsey has more than 20 years of experience in social work and has worked in multiple different healthcare settings. Lindsey’s goal is to provide compassionate, patient-centered care through meaningful therapeutic relationships and interactions. Lindsey understands the importance of the family unit and how strengthening communication and understanding can promote healthier relationships and outcomes. Lindsey’s approach is rooted in trauma-informed care and recognizing the unique experiences of each individual person in a non-judgmental environment.",
+      "photo": "/assets/team/LKheadshot2026.png",
+      "photoFocus": "50% 30%",
+      "order": 99
     },
     {
       "name": "Ashley Locke",
