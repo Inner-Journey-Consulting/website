@@ -8,9 +8,9 @@
   const roster = document.getElementById("county-roster");
   if (!overview && !roster) return;
 
+  // In the order of the list in the CMS, like the team page.
   const inCounty = (staff, c) => staff
-    .filter(p => (p.counties || []).includes(c))
-    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+    .filter(p => (p.counties || []).includes(c));
 
   loadStaff().then(staff => {
     if (overview) {
