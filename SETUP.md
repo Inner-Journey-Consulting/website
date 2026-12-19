@@ -129,8 +129,9 @@ Do this before showing Carl, so his first look is a working system.
 Go to `/admin/`, sign in with GitHub, open **Team Members**, then:
 
 - **Add someone:** click add, fill in name / credentials / title, tick their
-  **Roles**, **Trainings**, and **Counties**, optionally upload a **photo**, set
-  a display **order**, Save.
+  **Roles**, **Trainings**, and **Counties**, optionally upload a **photo**, Save.
+- **Change the order:** drag people up or down in the list. The site shows
+  them in the same order.
 - **Edit or remove someone:** click them in the list, change or delete, Save.
 
 Saving commits to the repo; the site republishes automatically. Uploaded photos

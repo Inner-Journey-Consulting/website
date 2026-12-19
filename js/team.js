@@ -67,8 +67,8 @@
   });
 
   loadStaff().then(staff => {
-    staff.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-      .forEach(p => grid.appendChild(buildStaffCard(p)));
+    // Shown in the order of the list in the CMS (drag to reorder there).
+    staff.forEach(p => grid.appendChild(buildStaffCard(p)));
     cards = Array.from(grid.querySelectorAll(".staff-card"));
     total = cards.length;
     update();

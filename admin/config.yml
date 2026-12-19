@@ -31,7 +31,8 @@ collections:
         label: Team Members
         file: /content/staff.json
         description: >-
-          Add, edit, or remove staff. Saving commits to the site and it
+          Add, edit, or remove staff. Drag people in the list to change the
+          order they appear in on the site. Saving commits to the site and it
           republishes automatically.
         fields:
           - name: staff
@@ -50,6 +51,7 @@ collections:
                 min: 1
                 options:
                   - Psychotherapist
+                  - Psychiatric Nurse Practitioner
                   - Clinical Intern
                   - Youth/Peer Support
                   - Family Engagement/Psycho-Education
@@ -107,4 +109,3 @@ collections:
                   "across down" percentages. 50% 30% is a good default for most
                   headshots. Lower the second number to show more of the top of
                   the head, raise it to show more of the face and shoulders.
-              - { name: order, label: Display Order (lower shows first), widget: number, required: false, value_type: int, default: 99 }

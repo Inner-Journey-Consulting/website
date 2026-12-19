@@ -17,7 +17,7 @@ window.FEEDBACK = {
   // Who gets a QR code: anyone on the website's team list with one of these
   // roles (the role names from js/staff.js). Interns and program support
   // staff don't get one.
-  rolesWithCodes: ["Psychotherapist", "Youth/Peer Support", "Family Engagement/Psycho-Education"],
+  rolesWithCodes: ["Psychotherapist", "Psychiatric Nurse Practitioner", "Youth/Peer Support", "Family Engagement/Psycho-Education"],
 
   // Extra codes that aren't staff, listed after everyone else. The test code
   // fills in "TEST" so test answers are easy to spot and delete in the sheet.
